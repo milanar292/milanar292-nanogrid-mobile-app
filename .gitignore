@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+venv/
+__pycache__/
+frontend/node_modules/
+
+node_modules/
+__pycache__/
+venv/
+.venv/
+priorities.json
+.env

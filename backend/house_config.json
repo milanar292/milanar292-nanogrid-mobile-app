@@ -1,0 +1,102 @@
+{
+  "H1": {
+    "C": 6.0,
+    "loads": [
+      {
+        "name": "Load 1",
+        "priority": 2
+      },
+      {
+        "name": "Load 2",
+        "priority": 2
+      },
+      {
+        "name": "Load 3",
+        "priority": 2
+      },
+      {
+        "name": "Load 4",
+        "priority": 2
+      },
+      {
+        "name": "Load 5",
+        "priority": 2
+      }
+    ]
+  },
+  "H2": {
+    "C": null,
+    "loads": [
+      {
+        "name": "Load 1",
+        "priority": 2
+      },
+      {
+        "name": "Load 2",
+        "priority": 2
+      },
+      {
+        "name": "Load 3",
+        "priority": 2
+      },
+      {
+        "name": "Load 4",
+        "priority": 2
+      },
+      {
+        "name": "Load 5",
+        "priority": 2
+      }
+    ]
+  },
+  "H4": {
+    "C": null,
+    "loads": [
+      {
+        "name": "Load 1",
+        "priority": 2
+      },
+      {
+        "name": "Load 2",
+        "priority": 2
+      },
+      {
+        "name": "Load 3",
+        "priority": 2
+      },
+      {
+        "name": "Load 4",
+        "priority": 2
+      },
+      {
+        "name": "Load 5",
+        "priority": 2
+      }
+    ]
+  },
+  "H3": {
+    "C": null,
+    "loads": [
+      {
+        "name": "Load 1",
+        "priority": 2
+      },
+      {
+        "name": "Load 2",
+        "priority": 2
+      },
+      {
+        "name": "Load 3",
+        "priority": 2
+      },
+      {
+        "name": "Load 4",
+        "priority": 2
+      },
+      {
+        "name": "Load 5",
+        "priority": 2
+      }
+    ]
+  }
+}
