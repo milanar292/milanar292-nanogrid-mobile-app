@@ -99,26 +99,7 @@ function App() {
     setLoads((prev) => prev.map((l, i) => (i === index ? { ...l, [field]: value } : l)))
   }
 
-  const [installPrompt, setInstallPrompt] = useState(null)
-  const [installed, setInstalled] = useState(() => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true)
 
-  useEffect(() => {
-    const onBefore = (e) => { e.preventDefault(); setInstallPrompt(e) }
-    const onInstalled = () => { setInstalled(true); setInstallPrompt(null) }
-    window.addEventListener('beforeinstallprompt', onBefore)
-    window.addEventListener('appinstalled', onInstalled)
-    return () => { window.removeEventListener('beforeinstallprompt', onBefore); window.removeEventListener('appinstalled', onInstalled) }
-  }, [])
-
-  const triggerInstall = async () => {
-    if (installPrompt) {
-      installPrompt.prompt()
-      try { await installPrompt.userChoice } catch {}
-      setInstallPrompt(null)
-      return
-    }
-    window.alert('To install: open browser menu and tap "Add to Home screen" / "Install app". (On Android Chrome this works best when served over HTTPS; localhost also works.)')
-  }
 
   const myData = liveData[myHouse] || null
   const myResult = liveResults[myHouse] || null
@@ -150,7 +131,6 @@ function App() {
         </div>
         <div className="topbar-actions">
           <span className={`pill ${liveReported.includes(myHouse) ? 'ok' : 'warn'}`}>{liveReported.includes(myHouse) ? 'Live' : 'Waiting'}</span>
-          {!installed && <button className="install-btn" onClick={triggerInstall}>Install app</button>}
         </div>
       </header>
 
@@ -172,12 +152,7 @@ function App() {
             </div>
           </div>
 
-          {!installed && (
-            <div className="panel install-note">
-              <strong>Install for full app view</strong>
-              <div className="hint">Android Chrome: menu â†’ <b>Install app</b> / Add to Home screen. On LAN HTTP enable <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> for <code>http://{window.location.host}</code> then relaunch Chrome to get a real installed app (no browser bar). iPhone Safari: Share â†’ Add to Home Screen.</div>
-            </div>
-          )}
+
 
           {liveError && <p className="error">Error: {liveError}</p>}
 
@@ -221,18 +196,24 @@ function App() {
           </div>
 
           <section className="panel">
-            <div className="panel-head"><h2>Neighbour power & cost (what I pay)</h2><span className="muted">P_alloc ? C per house</span></div>
+            <div className="panel-head"><h2>Neighbour battery cost</h2><span className="muted">battery drawn × C</span></div>
             <div className="neighbour-list">
               {neighbours.map((n) => (
                 <div key={n.id} className="neighbour-row">
                   <span className="n-id">{n.id}</span>
-                  <span className="n-meta">Battery supplied <b>{n.alloc.toFixed(2)} W</b></span>
+                  <span className="n-meta">Battery drawn <b>{n.alloc.toFixed(2)} W</b></span>
                   <span className="n-meta">Their C <b>{n.c !== null ? Number(n.c).toFixed(3) : '?'}</b></span>
-                  <span className="n-cost">I pay <b>{n.cost !== null ? n.cost.toFixed(3) : '?'}</b></span>
+                  <span className="n-cost">Cost <b>{n.cost !== null ? n.cost.toFixed(3) : '?'}</b></span>
                 </div>
               ))}
             </div>
-            <div className="total-cost">Total I pay for neighbour power <strong>{neighbourTotalKnown ? neighbourTotal.toFixed(3) : '?'}</strong></div>
+            <div className="total-cost">Total battery cost <strong>{neighbourTotalKnown ? neighbourTotal.toFixed(3) : '?'}</strong></div>
+            {receivedFromOthers > 0 && neighbourTotal === 0 && (
+              <p className="hint">Power received from others is coming from shared surplus (no battery cost).</p>
+            )}
+            {receivedFromOthers > 0 && neighbourTotal > 0 && (
+              <p className="hint">Received power may include shared surplus and/or neighbour battery power.</p>
+            )}
           </section>
 
           <section className="panel">
